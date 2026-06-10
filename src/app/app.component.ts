@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
@@ -7,4 +8,12 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'eform-task5';
+  @ViewChild('eform') eform!:NgForm
+  onsubmit(){
+    if(this.eform.invalid){
+      this.eform.control.markAllAsTouched()
+    }else{
+      this.eform.reset()
+    }
+  }
 }
